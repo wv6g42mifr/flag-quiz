@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบจิตวิทยา: ซ่อนลายในไลฟ์สไตล์</title>
+    <!-- นำเข้าฟอนต์น่ารักๆ จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chrai&family=Mali:wght@400;600&family=Kanit:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fdfaf6;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --primary-color: #ffb7b2;
+            --accent-color: #b5ead7;
+            --text-main: #5d534a;
+            --text-muted: #8e8378;
+            --radius-lg: 18px;
+            --radius-sm: 12px;
+        }
+
+        body {
+            font-family: 'Mali', 'Kanit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-image: radial-gradient(#ffe5ec 1px, transparent 1px), radial-gradient(#e8f0fe 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        header {
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 8px 24px rgba(229, 210, 196, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        header h1 {
+            font-size: 24px;
+            color: #d4a373;
+            margin: 0 0 10px 0;
+            font-weight: 600;
+        }
+
+        header h3 {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin: 0 0 15px 0;
+            font-weight: 500;
+        }
+
+        header p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .quiz-form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(229, 210, 196, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.2s;
+        }
+
+        .question-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #7b6d61;
+            line-height: 1.5;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 2px solid #f3ebe1;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary-color);
+            background: #fffbfb;
+        }
+
+        .option-item input[type="radio"] {
+            display: none;
+        }
+
+        .option-marker {
+            width: 22px;
+            height: 22px;
+            border: 2px solid #dcd1c4;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: #faf8f5;
+        }
+
+        .option-item input[type="radio"]:checked + .option-marker {
+            border-color: var(--primary-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .option-item input[type="radio"]:checked ~ .option-text {
+            color: #4a3e3d;
+            font-weight: 600;
+        }
+
+        .option-text {
+            font-size: 14px;
+            line-height: 1.4;
+            color: var(--text-main);
+        }
+
+        .submit-btn {
+            background-color: #e29578;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-family: 'Mali', sans-serif;
+            font-weight: 600;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(226, 149, 120, 0.4);
+            transition: all 0.2s;
+            margin: 20px auto;
+            display: block;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+        }
+
+        .submit-btn:hover {
+            background-color: #dd8561;
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            display: none;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 30px 25px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(181, 234, 215, 0.4);
+            border: 2px dashed var(--accent-color);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .result-desc {
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: left;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #f0e6dc;
+        }
+
+        .result-img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+            margin: 15px auto 0 auto;
+            display: block;
+            border: 4px solid #fff;
+        }
+
+        /* ตกแต่งสีหัวข้อตามธง */
+        .color-green { color: #40916c; }
+        .color-yellow { color: #cc9900; }
+        .color-red { color: #e63946; }
+        .color-black { color: #212529; }
+        .color-traffic { color: #8338ec; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1># แบบทดสอบจิตวิทยา: "ซ่อนลายในไลฟ์สไตล์"</h1>
+        <h3>ทายใจสไตล์ความสัมพันธ์ผ่านสถานการณ์ในชีวิตประจำวัน</h3>
+        <p>แบบทดสอบนี้จะช่วยให้คุณเห็น "เฉดสี" ของตัวเองในความสัมพันธ์ โดยประเมินจากการตอบสนองต่อสถานการณ์ทั่วไป ไม่มีการถามเรื่องความรักโดยตรง โปรดเลือกคำตอบที่ใกล้เคียงกับตัวตนของคุณมากที่สุด (เลื่อนลงเพื่อทำทีละข้อได้เลยน้า)</p>
+    </header>
+
+    <div class="quiz-form" id="quizForm">
+        <!-- บล็อกคำถามจะถูกดึงมาใส่ตรงนี้ด้วย JavaScript -->
+    </div>
+
+    <button class="submit-btn" onclick="calculateResult()">ตรวจผลลัพธ์</button>
+
+    <div class="result-section" id="resultSection">
+        <div class="result-title" id="resultTitle"></div>
+        <div class="result-desc" id="resultDesc"></div>
+        <img class="result-img" id="resultImg" src="" alt="Relationship Flag">
+    </div>
+</div>
+
+<script>
+    // ข้อมูลสถานการณ์และช้อยส์คำตอบ
+    const quizData = [
+        {
+            q: "สถานการณ์ที่ 1: อาหารที่สั่งมาผิด<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>คุณหิวมากและสั่ง 'กะเพราไม่ใส่พริก' แต่พนักงานเสิร์ฟกะเพราที่เผ็ดจัดมาให้</span>",
+            options: [
+                { text: "บอกพนักงานอย่างสุภาพว่าทำผิด และรอเปลี่ยนอย่างใจเย็น", val: 1, letter: "A" },
+                { text: "กินๆ ไปเถอะ ไม่อยากเรื่องมาก แต่ในใจแอบหงุดหงิดและไม่ให้ทิป", val: 2, letter: "B" },
+                { text: "ตำหนิพนักงานเสียงดังเพื่อให้เขารู้ว่าทำพลาด และบังคับให้ขอโทษ", val: 3, letter: "C" },
+                { text: "ถ่ายรูปอาหารลงโซเชียลประจานร้านทันที พร้อมเขียนรีวิวในแง่ลบ", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 2: เพื่อนเทนัดนาทีสุดท้าย<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>คุณแต่งตัวเสร็จแล้ว กำลังจะออกจากบ้าน แต่เพื่อนส่งข้อความมาบอกว่า 'ไปไม่ได้แล้วนะ ติดธุระ'</span>",
+            options: [
+                { text: "ตอบกลับว่า 'โอเค ไม่เป็นไร ไว้คราวหน้านะ' แล้วหาอะไรทำเองที่บ้าน", val: 1, letter: "A" },
+                { text: "ตอบว่า 'อ้าว...' แล้วเงียบหายไปเลย ปล่อยให้อีกฝ่ายรู้สึกผิดเอาเอง", val: 2, letter: "B" },
+                { text: "โทรไปต่อว่าทันทีว่าทำไมเพิ่งมาบอก และบ่นถึงความพยายามในการเตรียมตัวของคุณ", val: 3, letter: "C" },
+                { text: "ตอบกลับว่า 'ไม่เป็นไร' แต่แอบจดลง 'บัญชีดำ' และวางแผนจะเทนัดเพื่อนคนนี้คืนในโอกาสหน้า", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 3: รถติดหนักในวันที่รีบ<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>คุณกำลังไปร่วมงานสำคัญ แต่รถติดแหง็กอยู่บนถนนมาเกือบชั่วโมงแล้ว</span>",
+            options: [
+                { text: "เปิดพอดแคสต์ฟัง หรือทำใจให้สงบ เพราะรู้ว่าควบคุมสถานการณ์ไม่ได้", val: 1, letter: "A" },
+                { text: "บ่นพึมพำกับตัวเอง ขยับตัวไปมาด้วยความรำคาญ และคอยเช็กเวลาทุกนาที", val: 2, letter: "B" },
+                { text: "บีบแตรระบายอารมณ์ หรือพยายามขับมุดเปลี่ยนเลนบ่อยๆ จนคนอื่นเดือดร้อน", val: 3, letter: "C" },
+                { text: "พาลด่าทอคนขับคนอื่นรอบตัว หรือมองหาใครสักคนในรถ/ในสายโทรศัพท์เพื่อเป็นที่ระบายอารมณ์", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 4: คนแซงคิวในซูเปอร์มาร์เก็ต<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>ในขณะที่คุณกำลังยืนรอจ่ายเงิน มีคนเดินมาแทรกข้างหน้าคุณอย่างหน้าตาเฉย</span>",
+            options: [
+                { text: "สะกิดบอกเขาอย่างสุภาพว่า 'ขอโทษนะคะ/ครับ พอดีฉันต่อคิวอยู่ตรงนี้ค่ะ'", val: 1, letter: "A" },
+                { text: "ยอมให้เขาแซงไป แต่แอบทำหน้าบึ้งตึงใส่และถอนหายใจแรงๆ ให้เขาได้ยิน", val: 2, letter: "B" },
+                { text: "ตะโกนบอกเสียงดังให้คนรอบข้างหันมามอง เพื่อให้คนแซงอับอาย", val: 3, letter: "C" },
+                { text: "แซงกลับคืนทันทีด้วยท่าทางคุกคาม หรือแอบผลักรถเข็นไปกระแทกเขา", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 5: ของรักเสียหาย<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>เพื่อนขอยืมหนังสือหรือของสำคัญไป แล้วนำมาคืนในสภาพที่มีรอยฉีกขาดหรือชำรุด</span>",
+            options: [
+                { text: "รับคืนและบอกว่าไม่เป็นไร แต่ถามวิธีที่เขาจะช่วยแก้ไขหรือซ่อมแซมได้ไหม", val: 1, letter: "A" },
+                { text: "รับคืนแบบนิ่งๆ ไม่พูดอะไร แต่ตั้งใจว่าจะไม่ให้คนนี้ยืมอะไรอีกตลอดชีวิต", val: 2, letter: "B" },
+                { text: "ต่อว่าอย่างรุนแรงว่า 'ทำไมไม่ดูแลของคนอื่น' และเรียกร้องเงินชดเชยที่มากกว่ามูลค่าของ", val: 3, letter: "C" },
+                { text: "รับคืนมาแล้วแกล้งทำของรักของเขาพังบ้างในภายหลังเพื่อให้หายกัน", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 6: การทำงานกลุ่มที่มีคนอู้งาน<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>ในโปรเจกต์กลุ่ม มีสมาชิกคนหนึ่งไม่ช่วยทำอะไรเลย แต่กำลังจะได้คะแนนเท่ากัน</span>",
+            options: [
+                { text: "พูดคุยในกลุ่มตรงๆ เพื่อแบ่งงานใหม่ให้ชัดเจน และสอบถามเหตุผลที่เขาทำไม่ได้", val: 1, letter: "A" },
+                { text: "ก้มหน้าก้มตาทำส่วนของคนนั้นให้จบๆ ไป แต่เอาเรื่องนี้ไปนินทาให้คนอื่นฟัง", val: 2, letter: "B" },
+                { text: "แจ้งอาจารย์หรือหัวหน้าทันทีเพื่อให้คนนั้นโดนตัดชื่อออก โดยไม่คุยกับเขาก่อน", val: 3, letter: "C" },
+                { text: "ปล่อยให้งานพังไปเลยเพื่อให้คนนั้นโดนลงโทษไปด้วยกัน แม้คุณจะเดือดร้อนด้วยก็ตาม", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 7: ความผิดพลาดของเทคโนโลยี<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>คอมพิวเตอร์ของคุณค้างในขณะที่ทำงานสำคัญที่ยังไม่ได้เซฟ</span>",
+            options: [
+                { text: "หายใจเข้าลึกๆ พยายามหาวิธีกู้คืน ถ้าไม่ได้จริงๆ ก็ยอมรับและเริ่มทำใหม่", val: 1, letter: "A" },
+                { text: "ตบโต๊ะหรือเขย่าเมาส์แรงๆ ด้วยความแค้นเคือง และเลิกทำไปเลยหลายวัน", val: 2, letter: "B" },
+                { text: "ทุบคีย์บอร์ดหรือปาเมาส์ทิ้งด้วยความโมโหสุดขีด", val: 3, letter: "C" },
+                { text: "โทษยี่ห้อคอมพิวเตอร์ โทษอินเทอร์เน็ต และพาลหงุดหงิดใส่ทุกคนที่เข้ามาคุยด้วย", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 8: เมื่อเพื่อนได้ดีกว่า<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>เพื่อนสนิทของคุณได้รับรางวัลใหญ่ หรือได้เลื่อนตำแหน่งที่คุณเองก็อยากได้</span>",
+            options: [
+                { text: "แสดงความยินดีด้วยใจจริง และถามเคล็ดลับเพื่อนำมาปรับปรุงตัวเอง", val: 1, letter: "A" },
+                { text: "แสดงความยินดีตามมารยาท แต่แอบกลับมารู้สึกแย่กับตัวเองและเปรียบเทียบ", val: 2, letter: "B" },
+                { text: "พูดจาแขวะหรือพยายามหาข้อผิดพลาดของเพื่อนมาพูด เพื่อให้ความสำเร็จนั้นดูเล็กลง", val: 3, letter: "C" },
+                { text: "ตีตัวออกห่างทันที และพยายามขัดขวางหรือพูดเป่าหูให้คนอื่นมองว่าเพื่อนได้มาเพราะโชค", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 9: การเลือกสถานที่เที่ยว/ร้านอาหาร<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>คุณและเพื่อนๆ มีความเห็นไม่ตรงกันเรื่องสถานที่ที่จะไปในวันหยุด</span>",
+            options: [
+                { text: "เสนอทางสายกลาง หรือใช้การโหวตอย่างยุติธรรมตามเสียงส่วนใหญ่", val: 1, letter: "A" },
+                { text: "ยอมไปตามที่คนอื่นเลือก แต่จะทำตัวกร่อยๆ ตลอดทริปเพื่อแสดงว่าไม่พอใจ", val: 2, letter: "B" },
+                { text: "ยืนยันกระต่ายขาเดียวว่าต้องไปที่ที่คุณเลือกเท่านั้น ไม่อย่างนั้นคุณจะไม่ไป", val: 3, letter: "C" },
+                { text: "แสร้งทำเป็นตกลง แต่พอถึงวันจริงจะแกล้งป่วยหรือติดธุระเพื่อให้แผนของคนอื่นล่ม", val: 4, letter: "D" }
+            ]
+        },
+        {
+            q: "สถานการณ์ที่ 10: คำวิจารณ์จากคนอื่น<br><span style='font-weight:normal; font-size:14px; color:var(--text-muted);'>มีคนเตือนคุณเรื่องนิสัยบางอย่างที่ไม่ค่อยดี (เช่น พูดเสียงดังเกินไป)</span>",
+            options: [
+                { text: "ขอบคุณที่เตือน และพยายามสังเกตตัวเองเพื่อปรับปรุง", val: 1, letter: "A" },
+                { text: "เงียบไปและรู้สึกเสียหน้า เก็บเอาไปคิดซ้ำซากจนเป็นกังวล", val: 2, letter: "B" },
+                { text: "สวนกลับทันทีว่า 'แล้วเธอล่ะดีแค่ไหน' พร้อมขุดเรื่องเสียๆ ของเขามาพูดบ้าง", val: 3, letter: "C" },
+                { text: "แกล้งทำนิสัยนั้นให้หนักกว่าเดิมเพื่อประชดประชันคนที่มาเตือน", val: 4, letter: "D" }
+            ]
+        }
+    ];
+
+    // ข้อมูลสรุปผลลัพธ์ของแต่ละธง
+    const resultsMap = {
+        green: {
+            title: "💚 <span class='color-green'>Green Flag (ธงสีเขียว - ปลอดภัยและน่าทะนุถนอม)</span>",
+            desc: "คุณเป็นคนที่มีความฉลาดทางอารมณ์ (EQ) สูงมาก ในความสัมพันธ์คุณคือ 'พื้นที่ปลอดภัย' คุณเน้นการสื่อสารที่ตรงไปตรงมาแต่สุภาพ ใจกว้าง และเข้าใจความเป็นไปของโลก คุณรู้วิธีจัดการความขัดแย้งโดยไม่ทำร้ายความรู้สึกใคร คนที่อยู่ใกล้คุณจะรู้สึกสบายใจและได้รับพลังบวกเสมอ",
+            img: "https://img1.pic.in.th/images/2FD11510-7879-4748-B054-E72546E822DD.jpeg"
+        },
+        yellow: {
+            title: "💛 <span class='color-yellow'>Yellow Flag (ธงสีเหลือง - ควรระวังและปรับปรุง)</span>",
+            desc: "คุณไม่ใช่คนเลวร้าย แต่มีแนวโน้มที่จะใช้อารมณ์แบบ 'Passive-Aggressive' (ต่อต้านแบบเงียบๆ) คุณมักจะเก็บความไม่พอใจไว้ข้างในแล้วไปแสดงออกผ่านท่าทางหรือคำเสียดสีแทนการพูดตรงๆ ซึ่งอาจทำให้ความสัมพันธ์อึดอัดได้ในระยะยาว หากคุณฝึกที่จะพูดความรู้สึกตัวเองออกมาอย่างกล้าหาญ คุณจะเปลี่ยนเป็นธงเขียวได้ไม่ยาก",
+            img: "https://img1.pic.in.th/images/2FD11510-7879-4748-B054-E72546E822DD52a6dde3490b34a1.jpeg"
+        },
+        red: {
+            title: "❤️ <span class='color-red'>Red Flag (ธงสีแดง - อันตราย สัญญาณเตือนภัย)</span>",
+            desc: "คุณมีแนวโน้มที่จะยึดตัวเองเป็นศูนย์กลางและค่อนข้างเจ้าอารมณ์ เมื่อสิ่งต่างๆ ไม่เป็นไปตามเป้าหมาย คุณมักจะใช้วิธีการควบคุมหรือการข่มขู่เพื่อให้ได้สิ่งที่ต้องการ ความสัมพันธ์ของคุณมักจะเต็มไปด้วยความตึงเครียดและการปะทะ คุณควรฝึกการเอาใจเขามาใส่ใจเราและการระงับความโกรธให้มากขึ้น",
+            img: "https://img1.pic.in.th/images/14F8E390-199E-4A66-9C55-45BA16D77386.jpeg"
+        },
+        black: {
+            title: "🖤 <span class='color-black'>Black Flag (ธงสีดำ - มีพิษร้ายแรง/Toxic)</span>",
+            desc: "คุณมีลักษณะนิสัยที่ค่อนข้างมีพิษ (Toxic) ต่อคนรอบข้างและอาจรวมถึงตัวเองด้วย คุณมักใช้วิธีการแก้แค้น ประชดประชัน หรือทำลายความรู้สึกผู้อื่นเพื่อให้ตัวเองรู้สึกมีอำนาจหรือหายแค้น ความสัมพันธ์ในรูปแบบนี้จะสร้างบาดแผลลึกให้กับผู้อื่น คุณอาจต้องการผู้เชี่ยวชาญหรือการทบทวนตัวเองอย่างจริงจังเพื่อเปลี่ยนทัศนคติต่อคนรอบข้าง",
+            img: "https://img2.pic.in.th/IMG_25784a6da6afb865edde.jpeg"
+        },
+        traffic: {
+            title: "🚦 <span class='color-traffic'>ธงสัญญาณจราจร (เดี๋ยวดีเดี๋ยวร้าย)</span>",
+            desc: "หากคะแนนคุณก้ำกึ่ง หรือคำตอบสลับกันไปมาระหว่าง A และ D อย่างสุดโต่ง แสดงว่าอารมณ์ของคุณขึ้นอยู่กับสถานการณ์และบุคคลอย่างมาก คุณไม่มีมาตรฐานที่แน่นอนในการจัดการปัญหา วันไหนอารมณ์ดีคุณจะน่ารักมาก แต่ถ้าวันไหนอารมณ์เสียคุณจะน่ากลัวสุดๆ ความไม่สม่ำเสมอนี้ทำให้คนรอบข้างปรับตัวไม่ถูกและรู้สึกไม่มั่นคงในความสัมพันธ์",
+            img: "https://img2.pic.in.th/1C1D95A3-E81B-458B-A83C-3B4C502B5F26.jpeg"
+        }
+    };
+
+    // ฟังก์ชันสร้างการ์ดคำถามแบบ Dynamic
+    function renderQuiz() {
+        const form = document.getElementById('quizForm');
+        quizData.forEach((item, qIdx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            
+            const title = document.createElement('div');
+            title.className = 'question-title';
+            title.innerHTML = item.q;
+            card.appendChild(title);
+            
+            const optionsList = document.createElement('div');
+            optionsList.className = 'options-list';
+            
+            item.options.forEach((opt) => {
+                const label = document.createElement('label');
+                label.className = 'option-item';
+                
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = `q${qIdx}`;
+                input.value = opt.val;
+                input.setAttribute('data-letter', opt.letter);
+                
+                const marker = document.createElement('div');
+                marker.className = 'option-marker';
+                marker.innerText = opt.letter;
+                
+                const text = document.createElement('div');
+                text.className = 'option-text';
+                text.innerText = opt.text;
+                
+                label.appendChild(input);
+                label.appendChild(marker);
+                label.appendChild(text);
+                optionsList.appendChild(label);
+            });
+            
+            card.appendChild(optionsList);
+            form.appendChild(card);
+        });
+    }
+
+    // ฟังก์ชันคำนวณและแสดงผลลัพธ์
+    function calculateResult() {
+        let totalScore = 0;
+        let countA = 0;
+        let countD = 0;
+        let allAnswered = true;
+
+        for (let i = 0; i < quizData.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                allAnswered = false;
+                break;
+            }
+            totalScore += parseInt(selected.value);
+            
+            const letter = selected.getAttribute('data-letter');
+            if (letter === 'A') countA++;
+            if (letter === 'D') countD++;
+        }
+
+        if (!allAnswered) {
+            alert('อุ้ย! ตอบคำถามให้ครบทั้ง 10 ข้อก่อนน้า เพื่อความแม่นยำจ้า 💕');
+            return;
+        }
+
+        let flagKey = "";
+        
+        // เงื่อนไขธงจราจร: มีคำตอบสลับระหว่าง A และ D อย่างสุดโต่ง (เลือก A ตั้งแต่ 3 ข้อขึ้นไป และ D ตั้งแต่ 3 ข้อขึ้นไป)
+        if (countA >= 3 && countD >= 3) {
+            flagKey = "traffic";
+        } else {
+            // คิดตามเกณฑ์คะแนนรวมปกติ
+            if (totalScore >= 10 && totalScore <= 15) flagKey = "green";
+            else if (totalScore >= 16 && totalScore <= 25) flagKey = "yellow";
+            else if (totalScore >= 26 && totalScore <= 32) flagKey = "red";
+            else if (totalScore >= 33 && totalScore <= 40) flagKey = "black";
+        }
+
+        const result = resultsMap[flagKey];
+        
+        // ใส่ข้อมูลลงในหน้าเว็บ
+        document.getElementById('resultTitle').innerHTML = result.title;
+        document.getElementById('resultDesc').innerHTML = result.desc;
+        document.getElementById('resultImg').src = result.img;
+        
+        // แสดงผลกล่องผลลัพธ์และเลื่อนหน้าจอลงมาดูอัตโนมัติ
+        const resSection = document.getElementById('resultSection');
+        resSection.style.display = 'block';
+        resSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // เรียกทำงานเมื่อเปิดหน้าเว็บครั้งแรก
+    window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
+
+
